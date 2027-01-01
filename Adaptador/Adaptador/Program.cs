@@ -1,35 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Adaptador.Interfaz;
-using Adaptador.Clases;
+using System.Globalization;
 
-namespace Adaptador
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+try
 {
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            //Cliente
-            int resultado = 0;
-
-            //Usaremos la interfaz que el cliente conoce con una clase que conoce
-            ITarget calcu = new Calcu();
-
-            resultado = calcu.Sumar(4, 3);
-            Console.WriteLine("El resultado es {0}", resultado);
-
-            Console.WriteLine("//////////////");
-
-            //Hacemos uso del adaptador
-            calcu = new CAdaptador();
-
-            //Usamos el adaptador para hacer la operación
-            resultado = calcu.Sumar(5, 6);
-
-            Console.WriteLine("El resultado es {0}", resultado);
-        }
-    }
+    if (args.Length != 0 && args.Length != 2)
+        throw new ArgumentException("Indica dos enteros.");
+    int x = args.Length == 0 ? 5 : int.Parse(args[0]);
+    int y = args.Length == 0 ? 6 : int.Parse(args[1]);
+    Adaptador.Interfaz.ITarget directa = new Adaptador.Clases.Calcu();
+    Adaptador.Interfaz.ITarget adaptada = new Adaptador.Clases.CAdaptador(new());
+    int resultado = adaptada.Sumar(x, y);
+    if (resultado != directa.Sumar(x, y))
+        throw new InvalidOperationException("Los resultados no coinciden.");
+    Console.WriteLine($"Suma directa y adaptada = {resultado}");
+    return 0;
+}
+catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException or InvalidOperationException)
+{
+    Console.Error.WriteLine($"Entrada inválida. {ex.Message}");
+    return 2;
 }

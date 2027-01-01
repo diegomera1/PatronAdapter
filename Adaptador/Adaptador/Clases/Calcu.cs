@@ -1,15 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Adaptador.Interfaz;
 
-namespace Adaptador.Clases
+namespace Adaptador.Clases;
+
+public sealed class Calcu : ITarget
 {
-    class Calcu:ITarget
-    {
-        public int Sumar(int pA, int pB)
-        {
-            return pA + pB;
-        }
-    }
+    public int Sumar(int a, int b) => checked(a + b);
 }

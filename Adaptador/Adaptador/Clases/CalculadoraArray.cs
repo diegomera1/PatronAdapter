@@ -1,23 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Adaptador.Clases;
-using Adaptador.Interfaz;
+namespace Adaptador.Clases;
 
-namespace Adaptador.Clases
+// The legacy API only accepts an array. Its accumulator has a wider range.
+public sealed class CalculadoraArray
 {
-    //Esta es la clase la cual deseamos adaptar, el cliente no la puede usar directamente pues la interfaz que usa es diferente
-
-    class CalculadoraArray
+    public long Suma(int[] operandos)
     {
-        public double suma(int[]  pOperandos)
-        {
-            int n = 0;
-            int r = 0;
-
-            for (n = 0; n < pOperandos.Length; n++)
-                r += pOperandos[n];
-            return r;
-        }
+        ArgumentNullException.ThrowIfNull(operandos);
+        long suma = 0;
+        foreach (int n in operandos) suma = checked(suma + n);
+        return suma;
     }
 }

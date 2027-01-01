@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+namespace Adaptador.Interfaz;
 
-namespace Adaptador.Interfaz
+public interface ITarget
 {
-    interface ITarget
-    {
-        int Sumar(int pA, int pB);
-    }
+    int Sumar(int a, int b);
 }
