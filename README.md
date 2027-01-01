@@ -17,6 +17,8 @@ The default pair 5 and 6 gives 11. Append -- -8 3 to the run command to obtain -
 
 **Local verification · 2027-01-01 UTC.** All 7 scenarios passed in an isolated Linux ARM64 container using .NET SDK 10.0.405, with networking disabled. The script checks actual process output and exit status.
 
+This script was also verified on macOS ARM64 with the system Bash 3.2 and .NET SDK 10.0.405. An earlier Linux-only check missed how Bash 3.2 handles an empty argument array. The runner now calls the program without arguments explicitly when a scenario sends only standard input. The same scenarios were rerun on both systems.
+
 ## Try it yourself
 
 When would a simple conversion function be clearer than an interface?

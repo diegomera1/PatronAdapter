@@ -17,6 +17,8 @@ Con 5 y 6 el resultado es 11. Añade -- -8 3 al comando para obtener -5.
 
 **Verificación local · 2027-01-01 UTC.** Pasaron los 7 casos en Linux ARM64 con .NET SDK 10.0.405 y la red deshabilitada. El script comprueba el texto de salida y el código de retorno de cada proceso.
 
+El mismo script pasó en macOS ARM64 con Bash 3.2 del sistema y .NET SDK 10.0.405. La primera prueba en Linux no detectó el comportamiento de Bash 3.2 ante un arreglo vacío de argumentos. El guion ahora distingue una ejecución sin argumentos de otra con parámetros. Se repitieron los mismos casos en los dos sistemas.
+
 ## Para practicar
 
 ¿Cuándo sería más clara una función de conversión que una interfaz?

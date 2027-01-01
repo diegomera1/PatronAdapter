@@ -13,14 +13,19 @@ dotnet build Adaptador/Adaptador/Adaptador.csproj --configuration Release --nolo
 function check_scenario() {
     local title="$1" exit_expected="$2" input="$3" executable="$4" count_args="$5"
     shift 5
-    local -a arguments=()
     local status=0 output needle
-    while (( count_args )); do
-        arguments+=("$1")
-        shift
-        count_args=$((count_args - 1))
-    done
-    output=$(printf '%s' "$input" | dotnet "$executable" "${arguments[@]}" 2>&1) || status=$?
+    # Bash 3.2 with nounset rejects an empty array expansion.
+    # Pass the first N arguments as-is, then check the remaining strings.
+    if (( count_args < 0 || count_args > $# )); then
+        printf 'Invalid scenario definition: %s\n' "$title" >&2
+        return 1
+    fi
+    if (( count_args )); then
+        output=$(printf '%s' "$input" | dotnet "$executable" "${@:1:$count_args}" 2>&1) || status=$?
+        shift "$count_args"
+    else
+        output=$(printf '%s' "$input" | dotnet "$executable" 2>&1) || status=$?
+    fi
     if [[ "$status" != "$exit_expected" ]]; then
         printf '%s failed. Expected exit %s, observed %s\n%s\n' "$title" "$exit_expected" "$status" "$output" >&2
         return 1
